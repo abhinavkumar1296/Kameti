@@ -1,0 +1,15 @@
+{
+  "name": "Kameti - Committee Khata",
+  "short_name": "Kameti",
+  "description": "Gaon ki kameti / bisi ka digital khata",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#7A2E27",
+  "theme_color": "#7A2E27",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

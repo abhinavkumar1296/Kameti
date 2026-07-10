@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Kameti — Committee Khata</title>
+<meta name="theme-color" content="#7A2E27">
+<meta name="description" content="Gaon ki kameti / bisi ka digital khata">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kameti">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Poppins:wght@400;500;600&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cover:#7A2E27;
+    --cover-dark:#5E211C;
+    --paper:#F3E9D2;
+    --paper-light:#FAF4E4;
+    --rule-red:#C0453D;
+    --rule-blue:#2B4A6F;
+    --ink:#2B2620;
+    --ink-soft:#5A4F3F;
+    --gold:#A8791F;
+    --paid:#3F6B3F;
+    --paid-bg:#DCE9D6;
+    --due:#A83232;
+    --due-bg:#F3D8D3;
+    --shadow:0 6px 18px rgba(43,38,32,0.18);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--cover);
+    background-image:
+      linear-gradient(135deg, rgba(0,0,0,0.08) 0%, transparent 40%),
+      linear-gradient(315deg, rgba(0,0,0,0.08) 0%, transparent 40%);
+    font-family:'Poppins',sans-serif;
+    color:var(--ink);
+    min-height:100vh;
+    padding:24px 12px 60px;
+  }
+  .wrap{max-width:900px;margin:0 auto;}
+  .cover-title{
+    text-align:center;
+    color:var(--paper-light);
+    padding:18px 0 26px;
+  }
+  .cover-title h1{
+    font-family:'Yatra One',cursive;
+    font-size:34px;
+    margin:0 0 4px;
+    letter-spacing:0.5px;
+  }
+  .cover-title p{
+    margin:0;
+    font-size:13px;
+    opacity:0.85;
+    letter-spacing:1px;
+    text-transform:uppercase;
+  }
+  .page{
+    background:var(--paper);
+    border-radius:6px;
+    box-shadow:var(--shadow);
+    padding:28px 24px;
+    position:relative;
+    border:1px solid rgba(0,0,0,0.08);
+  }
+  .page::before{
+    content:"";
+    position:absolute;
+    left:52px;top:0;bottom:0;
+    width:2px;
+    background:var(--rule-red);
+    opacity:0.55;
+  }
+  .page::after{
+    content:"";
+    position:absolute;
+    left:0;right:0;top:0;bottom:0;
+    pointer-events:none;
+    background-image:repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 34px,
+      var(--rule-blue) 35px
+    );
+    opacity:0.08;
+  }
+  .page-inner{position:relative;z-index:1;padding-left:34px;}
+  h2{
+    font-family:'Yatra One',cursive;
+    font-size:20px;
+    margin:0 0 14px;
+    color:var(--cover);
+  }
+  .hint{font-size:13px;color:var(--ink-soft);margin:-8px 0 18px;}
+  label{
+    display:block;
+    font-size:13px;
+    color:var(--ink-soft);
+    margin:12px 0 5px;
+  }
+  input[type=text],input[type=number],input[type=month],input[type=tel],select{
+    width:100%;
+    padding:9px 10px;
+    border:1px solid rgba(0,0,0,0.2);
+    border-radius:4px;
+    background:var(--paper-light);
+    font-family:'Poppins',sans-serif;
+    font-size:14px;
+    color:var(--ink);
+  }
+  input:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px;}
+  .row{display:flex;gap:12px;flex-wrap:wrap;}
+  .row > div{flex:1;min-width:160px;}
+  button{
+    font-family:'Poppins',sans-serif;
+    font-weight:500;
+    font-size:13.5px;
+    border:1px solid var(--cover);
+    background:var(--cover);
+    color:var(--paper-light);
+    padding:9px 16px;
+    border-radius:4px;
+    cursor:pointer;
+    transition:transform 0.08s ease, background 0.15s ease;
+  }
+  button:hover{background:var(--cover-dark);}
+  button:active{transform:scale(0.97);}
+  button.ghost{
+    background:transparent;
+    color:var(--cover);
+  }
+  button.ghost:hover{background:rgba(122,46,39,0.08);}
+  button.danger{border-color:var(--due);color:var(--due);background:transparent;}
+  button.danger:hover{background:var(--due-bg);}
+  button.small{padding:5px 10px;font-size:12px;}
+  .member-list{list-style:none;padding:0;margin:14px 0;}
+  .member-list li{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:8px 0;
+    border-bottom:1px dashed rgba(0,0,0,0.15);
+    font-size:14px;
+  }
+  .member-list li .m-name{font-weight:500;}
+  .member-list li .m-phone{color:var(--ink-soft);font-size:12px;}
+  .add-member-form{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+  .add-member-form input{flex:1;min-width:120px;}
+  .setup-actions{margin-top:20px;display:flex;gap:10px;}
+
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:22px;}
+  .stat-card{
+    background:var(--paper-light);
+    border:1px solid rgba(0,0,0,0.12);
+    border-radius:6px;
+    padding:12px 14px;
+  }
+  .stat-card .label{font-size:11.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:0.5px;}
+  .stat-card .value{font-family:'Special Elite',monospace;font-size:20px;margin-top:3px;color:var(--cover);}
+
+  .toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;}
+  .toolbar h2{margin:0;}
+
+  .ledger-scroll{overflow-x:auto;border:1px solid rgba(0,0,0,0.15);border-radius:6px;background:var(--paper-light);}
+  table.ledger{border-collapse:collapse;width:100%;min-width:600px;}
+  table.ledger th, table.ledger td{
+    border-bottom:1px solid rgba(0,0,0,0.1);
+    border-right:1px solid rgba(0,0,0,0.06);
+    padding:8px 10px;
+    text-align:center;
+    font-size:13px;
+    white-space:nowrap;
+  }
+  table.ledger th{
+    background:rgba(122,46,39,0.06);
+    font-weight:500;
+    color:var(--cover);
+  }
+  table.ledger td.name-col, table.ledger th.name-col{
+    position:sticky;left:0;
+    background:var(--paper-light);
+    text-align:left;
+    z-index:2;
+    min-width:130px;
+    border-right:2px solid var(--rule-red);
+  }
+  table.ledger th.name-col{background:rgba(122,46,39,0.1);}
+  .cycle-head{min-width:100px;}
+  .cycle-head .month-label{font-size:12px;}
+  .cycle-head select{font-size:11px;padding:3px 4px;margin-top:4px;width:100%;}
+  .won-badge{font-size:10px;color:var(--gold);display:block;margin-top:2px;}
+
+  .stamp-cell{cursor:pointer;user-select:none;}
+  .stamp{
+    display:inline-block;
+    font-family:'Special Elite',monospace;
+    font-size:10.5px;
+    padding:3px 8px;
+    border-radius:3px;
+    border:1.5px solid;
+    transform:rotate(-4deg);
+    letter-spacing:0.5px;
+  }
+  .stamp.paid{color:var(--paid);border-color:var(--paid);background:var(--paid-bg);}
+  .stamp.due{color:var(--due);border-color:var(--due);background:var(--due-bg);}
+
+  .cycle-actions{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;}
+  .footer-note{text-align:center;color:rgba(250,244,228,0.6);font-size:11.5px;margin-top:20px;}
+  .empty{color:var(--ink-soft);font-size:13px;font-style:italic;}
+  .loading{color:var(--paper-light);text-align:center;padding:40px 0;}
+
+  @media(max-width:520px){
+    .page{padding:20px 12px;}
+    .page-inner{padding-left:20px;}
+    .cover-title h1{font-size:26px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="cover-title">
+    <h1>Kameti</h1>
+    <p>गाँव की कमेटी &middot; Village Savings Ledger</p>
+  </div>
+  <div class="page"><div class="page-inner" id="app">
+    <div class="loading">खाता खोला जा रहा है... loading ledger...</div>
+  </div></div>
+  <p class="footer-note">यह डेटा सिर्फ आपके ब्राउज़र में सेव होता है &middot; data stays private to you</p>
+</div>
+
+<script>
+const STORAGE_KEY = 'gaon-committee-v1';
+const HINDI_MONTHS = ['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
+const EN_MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+let state = null;
+const app = document.getElementById('app');
+
+function uid(){ return Math.random().toString(36).slice(2,9); }
+
+function monthLabel(y, m){
+  return HINDI_MONTHS[m] + ' / ' + EN_MONTHS[m] + " '" + String(y).slice(2);
+}
+
+function addMonths(y, m, n){
+  const total = y*12 + m + n;
+  return { y: Math.floor(total/12), m: ((total%12)+12)%12 };
+}
+
+async function loadData(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    state = raw ? JSON.parse(raw) : null;
+  }catch(e){
+    state = null;
+  }
+  render();
+}
+
+async function saveData(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }catch(e){
+    console.error('save failed', e);
+  }
+}
+
+function newCommittee(name, amount, startY, startM, members){
+  const cycles = members.map((mem, i) => {
+    const d = addMonths(startY, startM, i);
+    return { id: uid(), year: d.y, month: d.m, winnerId: null, payments: {} };
+  });
+  return { name, amount, members, cycles };
+}
+
+function render(){
+  if(!state){ renderSetup(); }
+  else { renderDashboard(); }
+}
+
+function renderSetup(){
+  const draftMembers = window.__draftMembers || [];
+  window.__draftMembers = draftMembers;
+  const now = new Date();
+  app.innerHTML = `
+    <h2>नई कमेटी शुरू करें &middot; Start a new committee</h2>
+    <p class="hint">कमेटी का नाम, मासिक रकम और सदस्यों के नाम भरें</p>
+    <label>कमेटी का नाम &middot; Committee name</label>
+    <input type="text" id="c-name" placeholder="जैसे: राम नगर कमेटी" value="${state && state.name ? state.name : ''}">
+    <div class="row">
+      <div>
+        <label>मासिक रकम प्रति सदस्य (₹) &middot; Monthly amount</label>
+        <input type="number" id="c-amount" placeholder="जैसे: 1000" min="1">
+      </div>
+      <div>
+        <label>पहला महीना &middot; Starting month</label>
+        <input type="month" id="c-start" value="${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}">
+      </div>
+    </div>
+
+    <label style="margin-top:20px;">सदस्य जोड़ें &middot; Add members</label>
+    <div class="add-member-form">
+      <input type="text" id="m-name" placeholder="सदस्य का नाम">
+      <input type="tel" id="m-phone" placeholder="फ़ोन (वैकल्पिक)">
+      <button class="ghost" id="add-member-btn" type="button">+ जोड़ें</button>
+    </div>
+    <ul class="member-list" id="draft-member-list">
+      ${draftMembers.length === 0 ? '<li class="empty">अभी तक कोई सदस्य नहीं जोड़ा गया</li>' :
+        draftMembers.map((m,i)=>`
+          <li>
+            <span><span class="m-name">${escapeHtml(m.name)}</span>${m.phone ? ' &middot; <span class="m-phone">'+escapeHtml(m.phone)+'</span>' : ''}</span>
+            <button class="ghost small" data-remove-draft="${i}" type="button">हटाएँ</button>
+          </li>`).join('')
+      }
+    </ul>
+
+    <div class="setup-actions">
+      <button id="create-committee-btn" type="button">कमेटी बनाएँ &middot; Create committee</button>
+    </div>
+  `;
+
+  document.getElementById('add-member-btn').onclick = () => {
+    const nameEl = document.getElementById('m-name');
+    const phoneEl = document.getElementById('m-phone');
+    const name = nameEl.value.trim();
+    if(!name){ nameEl.focus(); return; }
+    draftMembers.push({ id: uid(), name, phone: phoneEl.value.trim() });
+    nameEl.value=''; phoneEl.value='';
+    render();
+    document.getElementById('m-name').focus();
+  };
+
+  document.querySelectorAll('[data-remove-draft]').forEach(btn=>{
+    btn.onclick = () => {
+      draftMembers.splice(parseInt(btn.dataset.removeDraft),1);
+      render();
+    };
+  });
+
+  document.getElementById('create-committee-btn').onclick = async () => {
+    const name = document.getElementById('c-name').value.trim() || 'गाँव की कमेटी';
+    const amount = parseFloat(document.getElementById('c-amount').value);
+    const startVal = document.getElementById('c-start').value;
+    if(!amount || amount <= 0){ alert('कृपया मासिक रकम भरें (Please enter monthly amount)'); return; }
+    if(draftMembers.length < 2){ alert('कम से कम 2 सदस्य जोड़ें (Add at least 2 members)'); return; }
+    const [sy, sm] = startVal.split('-').map(Number);
+    state = newCommittee(name, amount, sy, sm-1, draftMembers);
+    window.__draftMembers = [];
+    await saveData();
+    render();
+  };
+}
+
+function escapeHtml(s){
+  const d = document.createElement('div');
+  d.textContent = s;
+  return d.innerHTML;
+}
+
+function renderDashboard(){
+  const { name, amount, members, cycles } = state;
+  const totalPotPerCycle = amount * members.length;
+  const completedCycles = cycles.filter(c => c.winnerId && members.every(m => c.payments[m.id])).length;
+  const totalCollectedOverall = cycles.reduce((sum,c)=> sum + members.filter(m=>c.payments[m.id]).length * amount, 0);
+  const wonIds = new Set(cycles.filter(c=>c.winnerId).map(c=>c.winnerId));
+
+  app.innerHTML = `
+    <div class="toolbar">
+      <h2>${escapeHtml(name)}</h2>
+      <div>
+        <button class="ghost small" id="edit-members-btn" type="button">सदस्य / Members</button>
+        <button class="danger small" id="reset-btn" type="button">रीसेट</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card"><div class="label">सदस्य &middot; Members</div><div class="value">${members.length}</div></div>
+      <div class="stat-card"><div class="label">मासिक रकम &middot; Per month</div><div class="value">₹${amount.toLocaleString('en-IN')}</div></div>
+      <div class="stat-card"><div class="label">कुल थैली &middot; Pot / round</div><div class="value">₹${totalPotPerCycle.toLocaleString('en-IN')}</div></div>
+      <div class="stat-card"><div class="label">पूरे राउंड &middot; Rounds done</div><div class="value">${completedCycles} / ${cycles.length}</div></div>
+      <div class="stat-card"><div class="label">कुल जमा &middot; Total collected</div><div class="value">₹${totalCollectedOverall.toLocaleString('en-IN')}</div></div>
+    </div>
+
+    <div class="ledger-scroll">
+      <table class="ledger">
+        <thead>
+          <tr>
+            <th class="name-col">सदस्य / Member</th>
+            ${cycles.map(c => `
+              <th class="cycle-head">
+                <div class="month-label">${monthLabel(c.year, c.month)}</div>
+                <select data-winner-select="${c.id}">
+                  <option value="">विजेता चुनें</option>
+                  ${members.map(m => `<option value="${m.id}" ${c.winnerId===m.id?'selected':''}>${escapeHtml(m.name)}</option>`).join('')}
+                </select>
+                ${c.winnerId ? `<span class="won-badge">🏆 ${escapeHtml(members.find(m=>m.id===c.winnerId)?.name||'')}</span>` : ''}
+              </th>`).join('')}
+          </tr>
+        </thead>
+        <tbody>
+          ${members.map(m => `
+            <tr>
+              <td class="name-col">${escapeHtml(m.name)}${wonIds.has(m.id) ? ' <span style="color:var(--gold);font-size:11px;">✓ बारी मिली</span>' : ''}</td>
+              ${cycles.map(c => {
+                const paid = !!c.payments[m.id];
+                return `<td class="stamp-cell" data-toggle-payment="${c.id}|${m.id}">
+                  <span class="stamp ${paid?'paid':'due'}">${paid?'जमा / PAID':'बाकी / DUE'}</span>
+                </td>`;
+              }).join('')}
+            </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cycle-actions">
+      <button class="ghost" id="add-cycle-btn" type="button">+ अगला राउंड जोड़ें &middot; Add round</button>
+    </div>
+  `;
+
+  document.getElementById('edit-members-btn').onclick = renderMembersEditor;
+  document.getElementById('reset-btn').onclick = async () => {
+    if(confirm('क्या आप पूरी कमेटी का डेटा मिटाना चाहते हैं? यह वापस नहीं आएगा।\\nDelete all committee data? This cannot be undone.')){
+      state = null;
+      window.__draftMembers = [];
+      await saveData();
+      render();
+    }
+  };
+
+  document.querySelectorAll('[data-winner-select]').forEach(sel => {
+    sel.onchange = async () => {
+      const cycle = cycles.find(c => c.id === sel.dataset.winnerSelect);
+      cycle.winnerId = sel.value || null;
+      await saveData();
+      render();
+    };
+  });
+
+  document.querySelectorAll('[data-toggle-payment]').forEach(cell => {
+    cell.onclick = async () => {
+      const [cycleId, memberId] = cell.dataset.togglePayment.split('|');
+      const cycle = cycles.find(c => c.id === cycleId);
+      cycle.payments[memberId] = !cycle.payments[memberId];
+      await saveData();
+      render();
+    };
+  });
+
+  document.getElementById('add-cycle-btn').onclick = async () => {
+    const last = cycles[cycles.length - 1];
+    const next = last ? addMonths(last.year, last.month, 1) : (()=>{ const n=new Date(); return {y:n.getFullYear(), m:n.getMonth()}; })();
+    cycles.push({ id: uid(), year: next.y, month: next.m, winnerId: null, payments: {} });
+    await saveData();
+    render();
+  };
+}
+
+function renderMembersEditor(){
+  const { members } = state;
+  app.innerHTML = `
+    <h2>सदस्य &middot; Members</h2>
+    <ul class="member-list">
+      ${members.map(m => `
+        <li>
+          <span><span class="m-name">${escapeHtml(m.name)}</span>${m.phone ? ' &middot; <span class="m-phone">'+escapeHtml(m.phone)+'</span>' : ''}</span>
+          <button class="danger small" data-remove-member="${m.id}" type="button">हटाएँ</button>
+        </li>`).join('')}
+    </ul>
+    <div class="add-member-form">
+      <input type="text" id="new-m-name" placeholder="नया सदस्य का नाम">
+      <input type="tel" id="new-m-phone" placeholder="फ़ोन (वैकल्पिक)">
+      <button class="ghost" id="new-member-add-btn" type="button">+ जोड़ें</button>
+    </div>
+    <p class="hint">ध्यान दें: नया सदस्य जोड़ने पर एक नया राउंड अपने आप जुड़ जाएगा। सदस्य हटाने से उसकी पुरानी एंट्री भी मिट जाएगी।</p>
+    <div class="setup-actions">
+      <button class="ghost" id="back-to-dashboard-btn" type="button">&larr; वापस</button>
+    </div>
+  `;
+
+  document.querySelectorAll('[data-remove-member]').forEach(btn => {
+    btn.onclick = async () => {
+      const id = btn.dataset.removeMember;
+      if(!confirm('इस सदस्य को हटाएँ? इनकी सारी एंट्री मिट जाएगी।')) return;
+      state.members = state.members.filter(m => m.id !== id);
+      state.cycles.forEach(c => {
+        delete c.payments[id];
+        if(c.winnerId === id) c.winnerId = null;
+      });
+      await saveData();
+      renderMembersEditor();
+    };
+  });
+
+  document.getElementById('new-member-add-btn').onclick = async () => {
+    const nameEl = document.getElementById('new-m-name');
+    const phoneEl = document.getElementById('new-m-phone');
+    const name = nameEl.value.trim();
+    if(!name) { nameEl.focus(); return; }
+    const newMember = { id: uid(), name, phone: phoneEl.value.trim() };
+    state.members.push(newMember);
+    const last = state.cycles[state.cycles.length - 1];
+    const next = last ? addMonths(last.year, last.month, 1) : (()=>{ const n=new Date(); return {y:n.getFullYear(), m:n.getMonth()}; })();
+    state.cycles.push({ id: uid(), year: next.y, month: next.m, winnerId: null, payments: {} });
+    await saveData();
+    renderMembersEditor();
+  };
+
+  document.getElementById('back-to-dashboard-btn').onclick = render;
+}
+
+loadData();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('service-worker.js').catch(() => {});
+  });
+}
+
+</script>
+</body>
+</html>
